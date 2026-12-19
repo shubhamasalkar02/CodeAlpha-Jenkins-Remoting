@@ -49,7 +49,7 @@ The project demonstrates remote agent connectivity, distributed pipeline executi
 - Build Verification: Successful execution verified through Jenkins Console Output.
 
 ## 🛠️ Technologies & Tools Used
-```text
+
 Technology| Purpose
 Jenkins| CI/CD Automation
 Jenkins Remoting| Controller-Agent Communication
@@ -60,10 +60,10 @@ Jenkins Pipeline| Distributed Build Execution
 Git| Version Control
 GitHub| Project Hosting
 VS Code / Terminal| Configuration and Development
-```
+
 
 ## 🏗️ Project Architecture
-```text
+
 
 Three-Node Distributed Build Architecture
 
@@ -127,7 +127,7 @@ Architecture Note: Both remote Agents were configured on the same Ubuntu WSL hos
 
 
 ## 📂 Project Structure
-```text
+
 
 CodeAlpha-Jenkins-Remoting/
 │
@@ -250,7 +250,7 @@ ls -ld /home/jenkins-agent2/agent
 Two permanent inbound agents were created from the Jenkins Dashboard.
 
 Agent 1 Configuration
-```text
+
 Setting| Value
 Node Name| CodeAlpha-Remote_Agent
 Node Type| Permanent Agent
@@ -260,7 +260,7 @@ Label| remote-agent
 Executors| 2
 ```
 Agent 2 Configuration
-```text
+
 Setting| Value
 Node Name| CodeAlpha-Remote_Agent-2
 Node Type| Permanent Agent
@@ -297,13 +297,13 @@ Security: Never upload agent secrets, passwords, or private credentials to GitHu
 Both agents successfully connected and appeared as Online in the Jenkins Dashboard.
 
 ### 8. Create Three-Node Distributed Pipeline
-
+```
 A Jenkins Pipeline job was created with the name:
 
 "CodeAlpha-Three-Node-Distributed-Build"
 
 The pipeline distributes execution across three Jenkins nodes:
-```text
+
 Pipeline Stage| Execution Node
 Controller Stage| built-in
 Agent 1 Stage| remote-agent
@@ -350,39 +350,40 @@ Agent 1 Pipeline Stage| Successful
 Agent 2 Pipeline Stage| Successful
 Three-Node Pipeline| SUCCESS
 ```
+
 ## 📸 Project Screenshots
 
 1. Jenkins Controller Dashboard
 
-"Controller Dashboard" (screenshots/01_Controller_Dashboard.png)
+"Controller Dashboard" (screenshots/Controller-Dashboard.png)
 
 2. Agent 1 Configuration
 
-"Agent 1 Configuration" (screenshots/02_Agent1_Configuration.png)
-
+"Agent 1 Configuration" (screenshots/CodeAlpha-Remote-Agent.png)
+                         (screenshots/CodeAlpha-Remote-Agent1.png)
 3. Agent 2 Configuration
 
-"Agent 2 Configuration" (screenshots/03_Agent2_Configuration.png)
-
+"Agent 2 Configuration" (screenshots/CodeAlpha-Remote-Agent-2a.png)
+                         (screenshots/CodeAlpha-Remote-Agent-2b.png)
 4. Both Remote Agents Online
 
-"Both Agents Online" (screenshots/04_Both_Agents_Online.png)
+"Both Agents Online" (screenshots/Jenkins-Nodes.png)
 
 5. Controller Build Execution
 
-"Controller Build" (screenshots/05_Controller_Build_Success.png)
+"Controller Build" (screenshots/Controller-Build-Success.png)
 
 6. Agent 1 Build Execution
 
-"Agent 1 Build" (screenshots/06_Agent1_Build_Success.png)
+"Agent 1 Build" (screenshots/Console-Output1.png)
 
 7. Agent 2 Build Execution
 
-"Agent 2 Build" (screenshots/07_Agent2_Build_Success.png)
+"Agent 2 Build" (screenshots/Console-Output2.png)
 
 8. Three-Node Distributed Pipeline
 
-"Three Node Pipeline" (screenshots/08_Three_Node_Distributed_Build.png)
+"Three Node Pipeline" (screenshots/CodeAlpha-Three-Node-Distributed-Build1.png)
 
 ## 📊 Project Outcome
 
