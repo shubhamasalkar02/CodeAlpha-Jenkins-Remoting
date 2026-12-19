@@ -1,0 +1,8 @@
+*.secret
+*.key
+.env
+secrets/
+agent.jar
+caches/
+remoting/
+workspace/
