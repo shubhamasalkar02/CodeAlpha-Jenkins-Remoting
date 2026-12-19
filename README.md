@@ -49,7 +49,7 @@ The project demonstrates remote agent connectivity, distributed pipeline executi
 - Build Verification: Successful execution verified through Jenkins Console Output.
 
 ## 🛠️ Technologies & Tools Used
-
+```text
 Technology| Purpose
 Jenkins| CI/CD Automation
 Jenkins Remoting| Controller-Agent Communication
@@ -60,6 +60,7 @@ Jenkins Pipeline| Distributed Build Execution
 Git| Version Control
 GitHub| Project Hosting
 VS Code / Terminal| Configuration and Development
+```
 
 ## 🏗️ Project Architecture
 ```text
@@ -119,9 +120,11 @@ Actual Infrastructure Architecture
                     jenkins-      jenkins-
                     agent1/agent  agent2/agent
 
+```
+
 Architecture Note: Both remote Agents were configured on the same Ubuntu WSL host. They operate as separate Jenkins execution nodes using independent Linux users and workspaces. They are not separate physical machines.
 
-```
+
 
 ## 📂 Project Structure
 ```text
@@ -131,7 +134,7 @@ CodeAlpha-Jenkins-Remoting/
 ├── Jenkinsfile
 │
 ├── screenshots/
-│   ├── 01_Controller_Dashboard.png
+│   ├── 01_Controller-Dashboard.png
 │   ├── 02_Agent1_Configuration.png
 │   ├── 03_Agent2_Configuration.png
 │   ├── 04_Both_Agents_Online.png
@@ -141,7 +144,9 @@ CodeAlpha-Jenkins-Remoting/
 │   └── 08_Three_Node_Distributed_Build.png
 │
 ├── .gitignore
-│
+|
+├── Jenkinsfile
+|
 └── README.md
 ```
 
@@ -245,7 +250,7 @@ ls -ld /home/jenkins-agent2/agent
 Two permanent inbound agents were created from the Jenkins Dashboard.
 
 Agent 1 Configuration
-
+```text
 Setting| Value
 Node Name| CodeAlpha-Remote_Agent
 Node Type| Permanent Agent
@@ -253,9 +258,9 @@ Launch Method| Inbound Agent
 Remote Root| /home/jenkins-agent1/agent
 Label| remote-agent
 Executors| 2
-
+```
 Agent 2 Configuration
-
+```text
 Setting| Value
 Node Name| CodeAlpha-Remote_Agent-2
 Node Type| Permanent Agent
@@ -263,7 +268,7 @@ Launch Method| Inbound Agent
 Remote Root| /home/jenkins-agent2/agent
 Label| remote-agent-2
 Executors| 2
-
+```
 Both agents were configured using the inbound agent connection method.
 
 ### 7. Connect Remote Jenkins Agents
@@ -298,12 +303,12 @@ A Jenkins Pipeline job was created with the name:
 "CodeAlpha-Three-Node-Distributed-Build"
 
 The pipeline distributes execution across three Jenkins nodes:
-
+```text
 Pipeline Stage| Execution Node
 Controller Stage| built-in
 Agent 1 Stage| remote-agent
 Agent 2 Stage| remote-agent-2
-
+```
 The pipeline was configured using Jenkins node labels.
 
 ### 9. Execute and Verify Distributed Builds
@@ -332,7 +337,7 @@ Security practices implemented in this project:
 Isolation limitation: This project implements Linux account-level separation and workspace separation. Full VM-level or container-level isolation was not implemented.
 
 ## 🧪 Testing & Verification
-
+```text
 Test Case| Result
 Jenkins Controller Setup| Successful
 Agent 1 Connection| Online
@@ -344,7 +349,7 @@ Controller Pipeline Stage| Successful
 Agent 1 Pipeline Stage| Successful
 Agent 2 Pipeline Stage| Successful
 Three-Node Pipeline| SUCCESS
-
+```
 ## 📸 Project Screenshots
 
 1. Jenkins Controller Dashboard
