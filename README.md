@@ -355,7 +355,7 @@ Three-Node Pipeline| SUCCESS
 
 1. Jenkins Controller Dashboard
 
-"Controller Dashboard" (screenshots/Controller-Dashboard.png)
+![Controller Dashboard](screenshots/Controller-Dashboard.png)
 
 2. Agent 1 Configuration
 
