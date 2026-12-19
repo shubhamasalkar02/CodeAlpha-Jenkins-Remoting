@@ -1,99 +1,134 @@
-🚀 CodeAlpha DevOps Internship – Task 2
 
-⚙️ Jenkins Remoting – Distributed Build System
+# 🚀 CodeAlpha DevOps Internship – Task 2
+
+## ⚙️ Jenkins Remoting – Three-Node Distributed Build System
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Jenkins-Remoting-D24939?logo=jenkins&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-Ubuntu-E95420?logo=ubuntu&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/CodeAlpha-DevOps_Internship-blue" />
-</p><p align="center">
-  <b>Connect | Distribute | Execute | Secure</b>
-</p>---
-
-📌 1. Project Overview
-
-This project demonstrates Jenkins Remoting by connecting a central Jenkins Controller with two remote Jenkins Agents.
-
-The main objective is to distribute build workloads across multiple Jenkins nodes, execute pipeline stages remotely, and improve security through Linux user isolation.
-
-The project implements a three-node Jenkins environment consisting of one Controller and two remote Agents. Jenkins Pipeline is used to execute build stages on the Controller and both remote Agents.
-
-Internship: CodeAlpha – DevOps Internship
-Task: Task 2 – Jenkins Remoting
-Project Type: Hands-on DevOps Project
-Author: Shubham Asalkar
+  <img src="https://img.shields.io/badge/Jenkins-CI%2FCD-blue?logo=jenkins" />
+  <img src="https://img.shields.io/badge/Linux-Ubuntu-orange?logo=ubuntu" />
+  <img src="https://img.shields.io/badge/Java-Agent%20Runtime-red?logo=openjdk" />
+  <img src="https://img.shields.io/badge/Distributed-Build-success" />
+  <img src="https://img.shields.io/badge/CodeAlpha-Internship-blueviolet" />
+</p>
 
 ---
 
-⭐ 2. Project Highlights
+## 📌 About The Project
 
-- ⚙️ Configured Jenkins Controller and two Remote Agents.
-- 🔗 Established Jenkins Remoting connections using Inbound Agents.
-- 🖥️ Connected multiple Jenkins nodes to a central Controller.
-- 🚀 Implemented a three-node distributed Jenkins Pipeline.
-- 🔄 Executed build stages across Controller and Remote Agents.
-- 🔐 Created separate Linux users for each remote Agent.
-- 📁 Configured independent Agent workspaces.
-- 🔑 Regenerated Agent Secrets and reconnected both Agents.
-- ✅ Verified successful distributed pipeline execution.
+This project was developed as part of the CodeAlpha DevOps Internship – Task 2.
 
----
+The main objective of this project is to configure Jenkins Remoting and implement a distributed build environment using one Jenkins Controller and two remote Jenkins Agents.
 
-🛠️ 3. Technologies & Tools
+Jenkins Remoting enables communication between the Jenkins Controller and remote Agents, allowing build workloads to execute on different Jenkins execution nodes.
+
+In this project, I configured two permanent inbound agents, connected them to the Jenkins Controller, and implemented a Three-Node Distributed Pipeline.
+
+The project demonstrates remote agent connectivity, distributed pipeline execution, Linux user separation, workspace management, and security practices.
+
+
+## 🎯 Project Objectives
+
+- Set up Jenkins Remoting to connect remote Jenkins nodes.
+- Configure two remote Jenkins Agents.
+- Distribute build workloads across multiple Jenkins execution nodes.
+- Execute pipeline stages remotely.
+- Understand Controller-Agent communication.
+- Configure separate Linux users and workspaces.
+- Improve security through account separation and agent secret rotation.
+- Gain hands-on experience with Jenkins remote execution capabilities.
+
+## ✨ Key Features
+
+- Jenkins Controller: Centralized pipeline management.
+- Two Remote Agents: Separate Jenkins execution nodes.
+- Inbound Agent Connection: Remote agents connect to the Controller.
+- Three-Node Pipeline: Pipeline stages execute on Controller and both Agents.
+- Linux User Separation: Independent users for both Agents.
+- Workspace Separation: Separate working directories.
+- Agent Secret Rotation: Regenerated agent connection secrets.
+- Build Verification: Successful execution verified through Jenkins Console Output.
+
+## 🛠️ Technologies & Tools Used
 
 Technology| Purpose
-Jenkins| CI/CD automation
-Jenkins Remoting| Controller-Agent communication
-Jenkins Pipeline| Distributed build execution
-Java| Jenkins Agent runtime
-Ubuntu WSL| Linux environment
-Bash| Linux commands and administration
-Git| Version control
-GitHub| Source code hosting
+Jenkins| CI/CD Automation
+Jenkins Remoting| Controller-Agent Communication
+Java| Jenkins Agent Runtime
+Ubuntu Linux (WSL)| Remote Agent Environment
+Linux| User and Permission Management
+Jenkins Pipeline| Distributed Build Execution
+Git| Version Control
+GitHub| Project Hosting
+VS Code / Terminal| Configuration and Development
 
----
+## 🏗️ Project Architecture
+```text
 
-🏗️ 4. Project Architecture
+Three-Node Distributed Build Architecture
 
-                    Developer
+                    DEVELOPER
+                        |
+                        |
+                   GitHub Repo
                         |
                         v
-                 Jenkins Controller
-                   (Built-in Node)
+                JENKINS CONTROLLER
+                  (Pipeline Manager)
                         |
-                Jenkins Remoting
+                 Jenkins Remoting
+                   Communication
                         |
-             -------------------------
-             |                       |
-             v                       v
-       Remote Agent 1          Remote Agent 2
-       remote-agent            remote-agent-2
-             |                       |
-             v                       v
-       Linux User 1             Linux User 2
-       jenkins-agent1           jenkins-agent2
-             |                       |
-             v                       v
-       Independent              Independent
-       Workspace                Workspace
-             |                       |
-             -------------------------
-                        |
-                        v
-              Distributed Build
-                  Execution
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+      CONTROLLER      AGENT 1       AGENT 2
+       built-in      remote-agent  remote-agent-2
+          |             |             |
+          v             v             v
+       STAGE 1        STAGE 2       STAGE 3
+          |             |             |
+          v             v             v
+      EXECUTION      EXECUTION     EXECUTION
+          |             |             |
+          +-------------+-------------+
                         |
                         v
-                Pipeline SUCCESS
+                 BUILD RESULTS
+                        |
+                        v
+                 JENKINS CONSOLE
 
-Note: Both remote Agents were configured on the same Ubuntu WSL host. They use separate Linux accounts and workspaces.
+Actual Infrastructure Architecture
 
----
+             UBUNTU WSL HOST
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+     JENKINS USER        LINUX USERS
+      CONTROLLER               |
+                         +-----+-----+
+                         |           |
+                         v           v
+                   jenkins-agent1  jenkins-agent2
+                         |           |
+                         v           v
+                    AGENT 1       AGENT 2
+                    Workspace     Workspace
+                    /home/        /home/
+                    jenkins-      jenkins-
+                    agent1/agent  agent2/agent
 
-📁 5. Project Structure
+Architecture Note: Both remote Agents were configured on the same Ubuntu WSL host. They operate as separate Jenkins execution nodes using independent Linux users and workspaces. They are not separate physical machines.
+
+```
+
+## 📂 Project Structure
+```text
 
 CodeAlpha-Jenkins-Remoting/
+│
+├── Jenkinsfile
 │
 ├── screenshots/
 │   ├── 01_Controller_Dashboard.png
@@ -105,214 +140,304 @@ CodeAlpha-Jenkins-Remoting/
 │   ├── 07_Agent2_Build_Success.png
 │   └── 08_Three_Node_Distributed_Build.png
 │
-├── Jenkinsfile
 ├── .gitignore
+│
 └── README.md
+```
 
----
+## ⚙️ Implementation – Step By Step
 
-⚙️ 6. Jenkins Controller & Agent Configuration
+### 1. Jenkins Controller Setup
 
-Jenkins Controller
+Jenkins Controller was configured as the central management node.
 
-The Jenkins Controller manages jobs, schedules builds, and coordinates execution across the connected nodes.
+The Controller performs the following tasks:
 
-Remote Agent 1
+- Manages remote Jenkins Agents.
+- Schedules pipeline jobs.
+- Distributes workloads.
+- Monitors agent connections.
+- Collects build logs and results.
 
-Configuration| Value
+### 2. Java Installation
+
+Java is required to run Jenkins Agents.
+
+Update Ubuntu packages:
+
+```bash
+sudo apt update
+```
+
+Install a Java runtime compatible with your Jenkins version:
+
+```bash
+sudo apt install openjdk-17-jre -y
+```
+
+Verify Java:
+
+```bash
+java -version
+```
+
+### 3. Create Separate Linux Users
+
+Two dedicated Linux users were created for remote Agents.
+
+Create Agent 1 user:
+
+```bash
+sudo adduser jenkins-agent1
+```
+
+Create Agent 2 user:
+
+```bash
+sudo adduser jenkins-agent2
+```
+
+Verify users:
+
+```bash
+id jenkins-agent1
+
+id jenkins-agent2
+```
+
+### 4. Create Separate Agent Workspaces
+
+Create independent working directories.
+
+Agent 1:
+
+```bash
+sudo mkdir -p /home/jenkins-agent1/agent
+```
+
+Agent 2:
+
+```bash
+sudo mkdir -p /home/jenkins-agent2/agent
+```
+
+### 5. Configure Directory Permissions
+
+Assign ownership to the respective Linux users.
+
+Agent 1:
+```bash
+sudo chown -R jenkins-agent1:jenkins-agent1 /home/jenkins-agent1
+```
+Agent 2:
+```bash
+sudo chown -R jenkins-agent2:jenkins-agent2 /home/jenkins-agent2
+```
+Verify directory permissions:
+```bash
+ls -ld /home/jenkins-agent1/agent
+
+ls -ld /home/jenkins-agent2/agent
+```
+
+### 6. Configure Jenkins Remote Agents
+
+Two permanent inbound agents were created from the Jenkins Dashboard.
+
+Agent 1 Configuration
+
+Setting| Value
 Node Name| CodeAlpha-Remote_Agent
+Node Type| Permanent Agent
+Launch Method| Inbound Agent
+Remote Root| /home/jenkins-agent1/agent
 Label| remote-agent
 Executors| 2
-Linux User| jenkins-agent1
-Remote Root| /home/jenkins-agent1/agent
-Connection| Inbound Agent
 
-Remote Agent 2
+Agent 2 Configuration
 
-Configuration| Value
+Setting| Value
 Node Name| CodeAlpha-Remote_Agent-2
+Node Type| Permanent Agent
+Launch Method| Inbound Agent
+Remote Root| /home/jenkins-agent2/agent
 Label| remote-agent-2
 Executors| 2
-Linux User| jenkins-agent2
-Remote Root| /home/jenkins-agent2/agent
-Connection| Inbound Agent
 
-Both remote Agents were successfully connected to the Jenkins Controller.
+Both agents were configured using the inbound agent connection method.
 
----
+### 7. Connect Remote Jenkins Agents
 
-🚀 7. Jenkins Remoting Implementation
+The Jenkins Dashboard generated the agent connection commands.
 
-Step 1: Jenkins Controller Setup
+General command format:
 
-- Installed and configured Jenkins.
-- Accessed Jenkins Dashboard.
-- Verified the built-in Controller node.
+java -jar agent.jar \
+  -url <JENKINS_URL> \
+  -secret <AGENT_SECRET> \
+  -name <AGENT_NAME> \
+  -webSocket \
+  -workDir <AGENT_WORK_DIRECTORY>
 
-Step 2: Create Remote Agents
+Configuration requirements:
 
-Created two permanent Jenkins inbound Agents with separate labels and executor configurations.
+- Replace "<JENKINS_URL>" with the actual Controller URL.
+- Replace "<AGENT_SECRET>" with the corresponding agent secret.
+- Replace "<AGENT_NAME>" with the exact Jenkins node name.
+- Replace "<AGENT_WORK_DIRECTORY>" with the correct workspace path.
+- Use the separate command and secret for each Agent.
 
-Step 3: Configure Linux Users
+Security: Never upload agent secrets, passwords, or private credentials to GitHub.
 
-Created dedicated Linux users:
+Both agents successfully connected and appeared as Online in the Jenkins Dashboard.
 
-sudo adduser jenkins-agent1
-sudo adduser jenkins-agent2
+### 8. Create Three-Node Distributed Pipeline
 
-Step 4: Configure Independent Workspaces
+A Jenkins Pipeline job was created with the name:
 
-sudo mkdir -p /home/jenkins-agent1/agent
-sudo mkdir -p /home/jenkins-agent2/agent
+"CodeAlpha-Three-Node-Distributed-Build"
 
-Set directory ownership:
+The pipeline distributes execution across three Jenkins nodes:
 
-sudo chown -R jenkins-agent1:jenkins-agent1 /home/jenkins-agent1
-sudo chown -R jenkins-agent2:jenkins-agent2 /home/jenkins-agent2
+Pipeline Stage| Execution Node
+Controller Stage| built-in
+Agent 1 Stage| remote-agent
+Agent 2 Stage| remote-agent-2
 
-Step 5: Connect Remote Agents
+The pipeline was configured using Jenkins node labels.
 
-Connected both Agents to the Jenkins Controller using inbound agent connections.
+### 9. Execute and Verify Distributed Builds
 
-WebSocket-based communication was used for Agent connectivity.
+The pipeline was executed from the Jenkins Dashboard.
 
-Step 6: Verify Agent Connections
+The following results were verified:
 
-Verified that both remote Agents were online in the Jenkins Nodes dashboard.
+- Controller executed its pipeline stage.
+- Agent 1 executed its pipeline stage.
+- Agent 2 executed its pipeline stage.
+- Console Output displayed the expected execution nodes.
+- The final pipeline result was SUCCESS.
 
----
+## 🔐 Security & Node Isolation
 
-📜 8. Jenkins Pipeline Configuration
+Security practices implemented in this project:
 
-Created a Jenkins Pipeline to distribute execution across three Jenkins nodes.
+- Separate Linux users for both Agents.
+- Independent agent working directories.
+- Dedicated agent connection secrets.
+- Agent secret rotation.
+- No secrets committed to the GitHub repository.
+- Git ignore rules for sensitive and temporary files.
 
-Pipeline Execution Stages
+Isolation limitation: This project implements Linux account-level separation and workspace separation. Full VM-level or container-level isolation was not implemented.
 
-Stage| Execution Node
-Controller Build| Built-in Controller
-Remote Agent 1 Build| CodeAlpha-Remote_Agent
-Remote Agent 2 Build| CodeAlpha-Remote_Agent-2
+## 🧪 Testing & Verification
 
-The pipeline uses node labels to schedule execution on the intended Jenkins nodes.
+Test Case| Result
+Jenkins Controller Setup| Successful
+Agent 1 Connection| Online
+Agent 2 Connection| Online
+Separate Linux Users| Verified
+Separate Agent Workspaces| Verified
+Agent Secret Rotation| Completed
+Controller Pipeline Stage| Successful
+Agent 1 Pipeline Stage| Successful
+Agent 2 Pipeline Stage| Successful
+Three-Node Pipeline| SUCCESS
 
-Pipeline Verification
-
-The build execution was verified through Jenkins Console Output.
-
-Each stage displayed its execution node and Linux user identity.
-
-Expected final result:
-
-Finished: SUCCESS
-
----
-
-🔐 9. Security & Node Isolation
-
-Security was improved using separate Linux accounts and independent workspaces.
-
-Security Implementation
-
-- Created dedicated Linux users for both remote Agents.
-- Configured separate workspace directories.
-- Verified Linux user identities.
-- Regenerated both Jenkins Agent Secrets.
-- Reconnected both Agents using their new authentication secrets.
-- Verified that both Agents were online.
-- Executed the final distributed pipeline successfully.
-
-Linux User Verification
-
-id jenkins-agent1
-id jenkins-agent2
-
-Workspace Verification
-
-ls -ld /home/jenkins-agent1/agent
-ls -ld /home/jenkins-agent2/agent
-
-Security Note: Agent authentication secrets are not included in this repository.
-
----
-
-🧪 10. Distributed Build Testing
-
-The distributed pipeline was tested across the following Jenkins nodes:
-
-1. Jenkins Controller
-2. Remote Agent 1
-3. Remote Agent 2
-
-Verification Checklist
-
-- ✅ Controller build executed successfully.
-- ✅ Remote Agent 1 build executed successfully.
-- ✅ Remote Agent 2 build executed successfully.
-- ✅ Linux user identities verified.
-- ✅ Both remote Agents showed Online status.
-- ✅ Final three-node pipeline completed successfully.
-
----
-
-📸 11. Project Screenshots
+## 📸 Project Screenshots
 
 1. Jenkins Controller Dashboard
 
-<img src="./screenshots/01_Controller_Dashboard.png" alt="Jenkins Controller Dashboard" width="100%">2. Remote Agent 1 Configuration
+"Controller Dashboard" (screenshots/01_Controller_Dashboard.png)
 
-<img src="./screenshots/02_Agent1_Configuration.png" alt="Agent 1 Configuration" width="100%">3. Remote Agent 2 Configuration
+2. Agent 1 Configuration
 
-<img src="./screenshots/03_Agent2_Configuration.png" alt="Agent 2 Configuration" width="100%">4. Both Remote Agents Online
+"Agent 1 Configuration" (screenshots/02_Agent1_Configuration.png)
 
-<img src="./screenshots/04_Both_Agents_Online.png" alt="Both Agents Online" width="100%">5. Controller Build Success
+3. Agent 2 Configuration
 
-<img src="./screenshots/05_Controller_Build_Success.png" alt="Controller Build Success" width="100%">6. Remote Agent 1 Build Success
+"Agent 2 Configuration" (screenshots/03_Agent2_Configuration.png)
 
-<img src="./screenshots/06_Agent1_Build_Success.png" alt="Remote Agent 1 Build Success" width="100%">7. Remote Agent 2 Build Success
+4. Both Remote Agents Online
 
-<img src="./screenshots/07_Agent2_Build_Success.png" alt="Remote Agent 2 Build Success" width="100%">8. Three-Node Distributed Build
+"Both Agents Online" (screenshots/04_Both_Agents_Online.png)
 
-<img src="./screenshots/08_Three_Node_Distributed_Build.png" alt="Three Node Distributed Build" width="100%">---
+5. Controller Build Execution
 
-⚠️ 12. Project Limitations
+"Controller Build" (screenshots/05_Controller_Build_Success.png)
 
-- Both remote Agents were hosted on the same Ubuntu WSL machine.
-- Separate physical machine execution was not tested.
+6. Agent 1 Build Execution
+
+"Agent 1 Build" (screenshots/06_Agent1_Build_Success.png)
+
+7. Agent 2 Build Execution
+
+"Agent 2 Build" (screenshots/07_Agent2_Build_Success.png)
+
+8. Three-Node Distributed Pipeline
+
+"Three Node Pipeline" (screenshots/08_Three_Node_Distributed_Build.png)
+
+## 📊 Project Outcome
+
+Successfully implemented a Jenkins Remoting environment with:
+
+- One Jenkins Controller.
+- Two connected remote Jenkins Agents.
+- Three-node distributed pipeline execution.
+- Independent Linux users and workspaces.
+- Agent secret rotation.
+- Successful build execution and verification.
+
+This project provided practical experience with Jenkins Controller-Agent architecture and distributed CI/CD execution.
+
+## ⚠️ Project Limitations
+
+- Both Agents were hosted on the same Ubuntu WSL machine.
+- Separate physical machines were not used.
 - Different CPU architectures such as x86_64 and ARM64 were not tested.
-- Linux user isolation and separate Agent workspaces were implemented, but this does not provide complete virtual machine or container-level isolation.
+- Full VM or container-level node isolation was not implemented.
 
-These limitations are documented to accurately represent the tested environment.
+These limitations are documented to accurately represent the actual implementation.
 
----
+## 📚 Key Learnings
 
-🎓 13. Learning Outcomes
+Through this project, I gained hands-on experience with:
 
-Through this hands-on project, I gained practical experience in:
-
-- Jenkins Controller and Agent architecture.
-- Jenkins Remoting and inbound Agent connections.
-- Jenkins Pipeline configuration.
-- Distributed build execution.
+- Jenkins Remoting architecture.
+- Controller-Agent communication.
+- Permanent inbound agent configuration.
+- Distributed Jenkins Pipeline execution.
+- Linux user and permission management.
+- Agent workspace configuration.
 - Jenkins node labels and executors.
-- Linux user and workspace management.
-- Agent authentication and secret rotation.
-- Build execution monitoring and troubleshooting.
-- CI/CD infrastructure and security fundamentals.
+- Agent secret rotation.
+- Build monitoring and troubleshooting.
+- CI/CD security fundamentals.
 
----
-
-👨‍💻 14. About the Developer
+## 👨‍💻 About The Developer
 
 Shubham Asalkar
 
-☁️ DevOps & AWS Cloud Enthusiast
-🚀 Aspiring DevOps Engineer
+DevOps & AWS Cloud Enthusiast | Computer Science Graduate
 
-Internship: CodeAlpha – DevOps Internship
-Project: Task 2 – Jenkins Remoting
+Interested in building practical projects using AWS, Linux, Docker, Kubernetes, Jenkins, and CI/CD automation.
+
+Connect With Me
+
+- GitHub: https://github.com/shubhamasalkar02
+- LinkedIn: https://www.linkedin.com/in/shubham-asalkar-223281285/
+- Email: shubhamasalkar02@gmail.com
+
+🔗 Project Repository
+
+GitHub: https://github.com/shubhamasalkar02/CodeAlpha-Jenkins-Remoting
 
 ---
 
 <p align="center">
-  ⭐ Built as a hands-on DevOps learning project ⭐
+  <b>🚀 Built with Jenkins, Linux & DevOps Practices</b>
+  <br>
+  <i>CodeAlpha DevOps Internship – Task 2</i>
 </p>
