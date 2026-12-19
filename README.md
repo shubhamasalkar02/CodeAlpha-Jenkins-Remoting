@@ -359,31 +359,33 @@ Three-Node Pipeline| SUCCESS
 
 2. Agent 1 Configuration
 
-"Agent 1 Configuration" (screenshots/CodeAlpha-Remote-Agent.png)
-                         (screenshots/CodeAlpha-Remote-Agent1.png)
+![Agent 1 Configuration](screenshots/CodeAlpha-Remote-Agent.png)
+![Agent 1 Configuration](screenshots/CodeAlpha-Remote-Agent1.png)
+
 3. Agent 2 Configuration
 
-"Agent 2 Configuration" (screenshots/CodeAlpha-Remote-Agent-2a.png)
-                         (screenshots/CodeAlpha-Remote-Agent-2b.png)
+![Agent 2 Configuration](screenshots/CodeAlpha-Remote-Agent-2a.png)
+![Agent 2 Configuration](screenshots/CodeAlpha-Remote-Agent-2b.png)
+
 4. Both Remote Agents Online
 
-"Both Agents Online" (screenshots/Jenkins-Nodes.png)
+![Both Agents Online](screenshots/Jenkins-Nodes.png)
 
 5. Controller Build Execution
 
-"Controller Build" (screenshots/Controller-Build-Success.png)
+![Controller Build](screenshots/Controller-Build-Success.png)
 
 6. Agent 1 Build Execution
 
-"Agent 1 Build" (screenshots/Console-Output1.png)
+![Agent 1 Build](screenshots/Console-Output1.png)
 
 7. Agent 2 Build Execution
 
-"Agent 2 Build" (screenshots/Console-Output2.png)
+![Agent 2 Build](screenshots/Console-Output2.png)
 
 8. Three-Node Distributed Pipeline
 
-"Three Node Pipeline" (screenshots/CodeAlpha-Three-Node-Distributed-Build1.png)
+![Three Node Pipeline](screenshots/CodeAlpha-Three-Node-Distributed-Build1.png)
 
 ## 📊 Project Outcome
 
